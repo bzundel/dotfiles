@@ -1,6 +1,7 @@
 import os
 import subprocess
 from collections.abc import Callable
+from pathlib import Path
 
 import libqtile.resources
 from libqtile import bar, layout, qtile, widget, hook
@@ -17,10 +18,11 @@ def autostart():
 @hook.subscribe.startup
 def configure_keyboard():
     subprocess.run(["xset", "r", "rate", "200", "50"])
+    subprocess.run(["setxkbmap", "eu"])
 
 keys = [
-    Key([mod], "h", lazy.layout.left(), desc="Move focus to left"),
-    Key([mod], "l", lazy.layout.right(), desc="Move focus to right"),
+    Key([mod], "h", lazy.layout.shrink_main(), desc="Move focus to left"),
+    Key([mod], "l", lazy.layout.grow_main(), desc="Move focus to right"),
     Key([mod], "j", lazy.layout.down(), desc="Move focus down"),
     Key([mod], "k", lazy.layout.up(), desc="Move focus up"),
     Key([mod], "space", lazy.layout.next(), desc="Move window focus to other window"),
@@ -28,8 +30,6 @@ keys = [
     Key([mod, "shift"], "l", lazy.layout.shuffle_right(), desc="Move window to the right"),
     Key([mod, "shift"], "j", lazy.layout.shuffle_down(), desc="Move window down"),
     Key([mod, "shift"], "k", lazy.layout.shuffle_up(), desc="Move window up"),
-    Key([mod, "control"], "h", lazy.layout.shrink_main(), desc="Grow window to the left"),
-    Key([mod, "control"], "l", lazy.layout.grow_main(), desc="Grow window to the right"),
     Key([mod], "n", lazy.layout.reset(), desc="Reset all window sizes"),
     Key([mod], "Return", lazy.layout.swap_main(), desc="Maximize window"),
     Key([mod, "shift"], "Return", lazy.spawn(terminal), desc="Launch terminal"),
@@ -106,6 +106,25 @@ layouts = [
     layout.MonadTall(ratio=0.6, border_focus="#800080", border_width=1),
 ]
 
+def TunnelStatus(interface, label, **kwargs):
+    def poll():
+        try:
+            flags = Path(f"/sys/class/net/{interface}/flags")
+            up = bool(int(flags.read_text().strip(), 16) & 0x1)
+        except OSError:
+            up = False
+
+        color = "#a6e3a1" if up else "#f38ba8"
+
+        return f'<span foreground="{color}">{label}</span>'
+    
+    return widget.GenPollText(
+            func=poll,
+            update_interval=3,
+            markup=True,
+            **kwargs,
+    )
+
 widget_defaults = dict(
     font="terminus",
     fontsize=12,
@@ -127,7 +146,29 @@ screens = [
                     },
                     name_transform=lambda name: name.upper(),
                 ),
+                TunnelStatus("wg0", "BZUN"),
+                TunnelStatus("wg-otter", "OTTER"),
+                TunnelStatus("tun-ebs", "EBS"),
+                TunnelStatus("tun-sb", "SB"),
+                widget.Sep(),
+                widget.CPU(format="CPU {load_percent}%"),
+                widget.Memory(format="RAM {MemPercent}%"),
+                widget.Sep(),
+                widget.Wlan(interface="wlp3s0", format="{essid} {percent:2.0%}", disconnected_message="WIFI DOWN", update_interval=5),
+                widget.Sep(),
+                widget.Battery(
+                    format="BAT {percent:2.0%} {char}",
+                    charge_char="+",
+                    discharge_char="-",
+                    full_char="",
+                    low_percentage=0.15,
+                    low_foreground="#ff5555",
+                ),
+                widget.Sep(),
+                widget.Volume(fmt="VOL {}"),
+                widget.Sep(),
                 widget.Systray(),
+                widget.Sep(),
                 widget.Clock(format="%a %Y-%m-%d %I:%M %p"),
             ],
             24,
