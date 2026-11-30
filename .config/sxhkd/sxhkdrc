@@ -1,3 +1,6 @@
+alt + p
+	dmenu_run
+
 # open keychords
 alt + o ; {q,f,t,e,s,d,o}
 	{qutebrowser,firefox,thunderbird,element-desktop,signal-desktop,discord,obsidian}
