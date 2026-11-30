@@ -14,6 +14,7 @@ terminal = "alacritty"
 @hook.subscribe.startup_once
 def autostart():
     subprocess.Popen(["sxhkd"])
+    subprocess.Popen(["protonmail-bridge", "--no-window"])
 
 @hook.subscribe.startup
 def configure_keyboard():
@@ -102,7 +103,7 @@ groups.append(
 
 
 layouts = [
-    layout.TreeTab(),
+    layout.TreeTab(font="terminus"),
     layout.MonadTall(ratio=0.6, border_focus="#800080", border_width=1),
 ]
 
