@@ -1,5 +1,6 @@
 import os
 import subprocess
+import shlex
 from collections.abc import Callable
 from pathlib import Path
 
@@ -76,11 +77,13 @@ for i in groups:
         ]
     )
 
+lyra_profile = shlex.quote(str(Path.home() / ".local/share/lyra-browser"))
+
 groups.append(
         ScratchPad("scratchpad", [
             DropDown(
                 "lyra",
-                "chromium --user-data-dir=$HOME/.local/share/lyra-browser --class=lyra-scratchpad --app=https://lyra.net.bzun.de",
+                f"chromium --user-data-dir={lyra_profile} --class=lyra-scratchpad --app=https://lyra.net.bzun.de",
                 x=0.1,
                 y=0.1,
                 width=0.8,
