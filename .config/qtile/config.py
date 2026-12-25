@@ -9,6 +9,11 @@ from libqtile import bar, layout, qtile, widget, hook
 from libqtile.config import Click, Drag, Group, Key, Match, Output, Screen, ScratchPad, DropDown
 from libqtile.lazy import lazy
 
+from xcffib.xproto import xprotoExtension
+
+if not hasattr(xprotoExtension, "UnmapWindowUnchecked"):
+    xprotoExtension.UnmapWindowUnchecked = xprotoExtension.UnmapWindow
+
 mod = "mod1"
 terminal = "alacritty"
 
@@ -150,7 +155,7 @@ screens = [
                     },
                     name_transform=lambda name: name.upper(),
                 ),
-                TunnelStatus("wg0", "BZUN"),
+                TunnelStatus("wg-bzun", "BZUN"),
                 TunnelStatus("wg-otter", "OTTER"),
                 TunnelStatus("tun-ebs", "EBS"),
                 TunnelStatus("tun-sb", "SB"),
