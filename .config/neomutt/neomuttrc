@@ -8,6 +8,8 @@ set reverse_realname = yes
 set reply_to = yes
 set use_from = yes
 
+set editor = "vim"
+
 set edit_headers = yes
 
 set crypt_use_gpgme = yes
@@ -16,27 +18,27 @@ auto_view text/html
 
 source ~/.config/neomutt/main.rc
 
-set mbox_type = Maildir
-set folder = ~/mail
+#set mbox_type = Maildir
+#set folder = ~/mail
 
-mailboxes -label main:Inbox -notify -poll ~/mail/main/INBOX \
-          -label main:Drafts -nonotify -poll ~/mail/main/Drafts \
-          -label main:Sent -nonotify -poll ~/mail/main/Sent \
-          -label main:Trash -nonotify -nopoll ~/mail/main/Trash
+#mailboxes -label main:Inbox -notify -poll ~/mail/main/INBOX \
+#          -label main:Drafts -nonotify -poll ~/mail/main/Drafts \
+#          -label main:Sent -nonotify -poll ~/mail/main/Sent \
+#          -label main:Trash -nonotify -nopoll ~/mail/main/Trash
 
-mailboxes -label otter:Inbox -notify -poll ~/mail/otter/INBOX \
-          -label otter:Drafts -nonotify -poll ~/mail/otter/Drafts \
-          -label otter:Sent -nonotify -poll "~/mail/otter/Sent Items" \
-          -label otter:Trash -nonotify -nopoll ~/mail/otter/Trash
+#mailboxes -label otter:Inbox -notify -poll ~/mail/otter/INBOX \
+#          -label otter:Drafts -nonotify -poll ~/mail/otter/Drafts \
+#          -label otter:Sent -nonotify -poll "~/mail/otter/Sent Items" \
+#          -label otter:Trash -nonotify -nopoll ~/mail/otter/Trash
 
-mailboxes -label uni:Inbox -notify -poll ~/mail/uni/INBOX \
-          -label uni:Drafts -nonotify -poll ~/mail/uni/Drafts \
-          -label uni:Sent -nonotify -poll ~/mail/uni/Sent \
-          -label uni:Trash -nonotify -nopoll ~/mail/uni/Trash
+#mailboxes -label uni:Inbox -notify -poll ~/mail/uni/INBOX \
+#          -label uni:Drafts -nonotify -poll ~/mail/uni/Drafts \
+#          -label uni:Sent -nonotify -poll ~/mail/uni/Sent \
+#          -label uni:Trash -nonotify -nopoll ~/mail/uni/Trash
 
-folder-hook ~/mail/main/ 'source ~/.config/neomutt/main.rc'
-folder-hook ~/mail/uni/ 'source ~/.config/neomutt/uni.rc'
-folder-hook ~/mail/otter/ 'source ~/.config/neomutt/otter.rc'
+#folder-hook ~/mail/main/ 'source ~/.config/neomutt/main.rc'
+#folder-hook ~/mail/uni/ 'source ~/.config/neomutt/uni.rc'
+#folder-hook ~/mail/otter/ 'source ~/.config/neomutt/otter.rc'
 
 bind index,pager \CO sidebar-open
 bind index,pager \CN sidebar-next
@@ -45,7 +47,3 @@ bind index,pager \CP sidebar-prev
 macro pager o \
   "<pipe-message> urlscan<Enter>" \
   "Follow links with urlscan"
-
-macro index,pager <S-F5> \
-  "<shell-escape>offlineimap &<enter>" \
-  "Sync all mailboxes"

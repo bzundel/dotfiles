@@ -1,20 +1,18 @@
 set realname="Benedikt Zundel"
 set from="benedikt.zundel@bzun.de"
 
-set folder     = ~/mail/main
-set spool_file = +INBOX
-set record     = +Sent
-set trash      = +Trash
-set postponed  = +Drafts
+set imap_user = "benedikt.zundel@bzun.de"
+set folder = "imap://127.0.0.1:1143/"
+set spoolfile = "+INBOX"
 
-set sendmail = "/usr/bin/msmtp -a main"
+set smtp_url = "smtp://benedikt.zundel@bzun.de@127.0.0.1:1025/"
 
-set pgp_default_key = A1920C58E6D5A1EAAF9E0F9056BF329CBE0827F0
-set pgp_sign_as = A1920C58E6D5A1EAAF9E0F9056BF329CBE0827F0
+set ssl_starttls = yes
+set ssl_force_tls = yes
 
 set signature = ~/.config/neomutt/main-signature.txt
 
-macro index,pager <F5> \
-  "<shell-escape>mbsync $(basename $folder) &<enter>" \
-  "Sync main account"
+set imap_pass = "`pass show mail/main | head -n 1`"
+set smtp_pass = $imap_pass
 
+mailboxes "+INBOX" "+Sent" "+Spam" "+Drafts" "+Archive" "+Trash"
