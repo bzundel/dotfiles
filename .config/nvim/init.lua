@@ -80,6 +80,7 @@ vim.lsp.config("elixirls", {
 })
 
 vim.lsp.enable("elixirls")
+vim.lsp.enable("pyright")
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "elixir", "heex" },
