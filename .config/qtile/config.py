@@ -55,6 +55,8 @@ keys = [
     #scratchpads
     Key([mod, "control"], "l", lazy.group["scratchpad"].dropdown_toggle("lyra"), desc="Toggle Lyra"),
     Key([mod, "control"], "b", lazy.group["scratchpad"].dropdown_toggle("btop"), desc="Toggle btop"),
+    Key([mod, "control"], "n", lazy.group["scratchpad"].dropdown_toggle("notes"), desc="Toggle Joplin",
+),
 ]
 
 groups = list()
@@ -99,6 +101,16 @@ groups.append(
             DropDown(
                 "btop",
                 "alacritty -e btop",
+                x=0.15,
+                y=0.1,
+                width=0.7,
+                height=0.8,
+                opacity=1.0,
+                on_focus_lost_hide=False,
+            ),
+            DropDown(
+                "notes",
+                "alacritty -e joplin",
                 x=0.15,
                 y=0.1,
                 width=0.7,

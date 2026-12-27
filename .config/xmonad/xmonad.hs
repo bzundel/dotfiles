@@ -48,6 +48,7 @@ main = do
 		, ("M-C-t", namedScratchpadAction definedScratchpads "tray")
 		, ("M-C-b", namedScratchpadAction definedScratchpads "monitor")
 		, ("M-C-l", namedScratchpadAction definedScratchpads "lyra")
+		, ("M-C-n", namedScratchpadAction definedScratchpads "notes")
 		]
 
 definedWorkspaces = ["term","www","dev","rdp","misc","opt","msg","media","mail"]
@@ -82,4 +83,8 @@ definedScratchpads =
 				"chromium --user-data-dir=$HOME/.local/share/lyra-browser --class=lyra-scratchpad --app=https://lyra.net.bzun.de"
 				(className =? "lyra-scratchpad")
 				(customFloating $ W.RationalRect 0.15 0.10 0.70 0.80)
+		, NS "notes"
+				"alacritty --class ScratchNotes -e joplin"
+				(className =? "ScratchNotes")
+				(customFloating $ W.RationalRect 0.10 0.10 0.80 0.80)
     ]
