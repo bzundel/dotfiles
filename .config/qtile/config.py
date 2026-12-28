@@ -21,6 +21,7 @@ terminal = "alacritty"
 def autostart():
     subprocess.Popen(["sxhkd"])
     subprocess.Popen(["protonmail-bridge", "--no-window"])
+    subprocess.Popen(["flameshot"])
 
 @hook.subscribe.startup
 def configure_keyboard():
